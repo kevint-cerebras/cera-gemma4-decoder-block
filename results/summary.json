@@ -1,0 +1,25 @@
+{
+  "name": "gemma_decoder_block",
+  "version": null,
+  "node_count": 92,
+  "edge_count": 111,
+  "input_count": 2,
+  "output_count": 1,
+  "param_count": 18,
+  "op_coverage": {
+    "input": 2,
+    "param": 18,
+    "embedding": 3,
+    "reshape": 11,
+    "rms_norm": 7,
+    "mul": 16,
+    "matmul": 9,
+    "slice": 8,
+    "add": 7,
+    "concat": 4,
+    "transpose": 5,
+    "softmax": 1,
+    "gelu": 1
+  },
+  "status": "defined"
+}

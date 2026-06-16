@@ -1,0 +1,342 @@
+{
+  "name": "gemma_decoder_block",
+  "inputs": {
+    "hidden_states": {
+      "shape": [
+        1,
+        8,
+        5376
+      ],
+      "dtype": "float32",
+      "layout": {
+        "name": "auto",
+        "order": null,
+        "tile": null,
+        "metadata": {}
+      },
+      "sharding": null,
+      "names": [],
+      "metadata": {}
+    },
+    "position_ids": {
+      "shape": [
+        1,
+        8
+      ],
+      "dtype": "int64",
+      "layout": {
+        "name": "auto",
+        "order": null,
+        "tile": null,
+        "metadata": {}
+      },
+      "sharding": null,
+      "names": [],
+      "metadata": {}
+    }
+  },
+  "outputs": {
+    "hidden_states_out": {
+      "shape": [
+        1,
+        8,
+        5376
+      ],
+      "dtype": "float32",
+      "layout": {
+        "name": "auto",
+        "order": null,
+        "tile": null,
+        "metadata": {}
+      },
+      "sharding": null,
+      "names": [],
+      "metadata": {}
+    }
+  },
+  "params": {
+    "input_ln": {
+      "shape": [
+        5376
+      ],
+      "dtype": "float32",
+      "layout": {
+        "name": "auto",
+        "order": null,
+        "tile": null,
+        "metadata": {}
+      },
+      "sharding": null,
+      "names": [],
+      "metadata": {}
+    },
+    "post_attn_ln": {
+      "shape": [
+        5376
+      ],
+      "dtype": "float32",
+      "layout": {
+        "name": "auto",
+        "order": null,
+        "tile": null,
+        "metadata": {}
+      },
+      "sharding": null,
+      "names": [],
+      "metadata": {}
+    },
+    "pre_ffn_ln": {
+      "shape": [
+        5376
+      ],
+      "dtype": "float32",
+      "layout": {
+        "name": "auto",
+        "order": null,
+        "tile": null,
+        "metadata": {}
+      },
+      "sharding": null,
+      "names": [],
+      "metadata": {}
+    },
+    "post_ffn_ln": {
+      "shape": [
+        5376
+      ],
+      "dtype": "float32",
+      "layout": {
+        "name": "auto",
+        "order": null,
+        "tile": null,
+        "metadata": {}
+      },
+      "sharding": null,
+      "names": [],
+      "metadata": {}
+    },
+    "layer_scalar": {
+      "shape": [
+        1
+      ],
+      "dtype": "float32",
+      "layout": {
+        "name": "auto",
+        "order": null,
+        "tile": null,
+        "metadata": {}
+      },
+      "sharding": null,
+      "names": [],
+      "metadata": {}
+    },
+    "q_norm": {
+      "shape": [
+        256
+      ],
+      "dtype": "float32",
+      "layout": {
+        "name": "auto",
+        "order": null,
+        "tile": null,
+        "metadata": {}
+      },
+      "sharding": null,
+      "names": [],
+      "metadata": {}
+    },
+    "k_norm": {
+      "shape": [
+        256
+      ],
+      "dtype": "float32",
+      "layout": {
+        "name": "auto",
+        "order": null,
+        "tile": null,
+        "metadata": {}
+      },
+      "sharding": null,
+      "names": [],
+      "metadata": {}
+    },
+    "q_w": {
+      "shape": [
+        5376,
+        8192
+      ],
+      "dtype": "float32",
+      "layout": {
+        "name": "auto",
+        "order": null,
+        "tile": null,
+        "metadata": {}
+      },
+      "sharding": null,
+      "names": [],
+      "metadata": {}
+    },
+    "k_w": {
+      "shape": [
+        5376,
+        4096
+      ],
+      "dtype": "float32",
+      "layout": {
+        "name": "auto",
+        "order": null,
+        "tile": null,
+        "metadata": {}
+      },
+      "sharding": null,
+      "names": [],
+      "metadata": {}
+    },
+    "v_w": {
+      "shape": [
+        5376,
+        4096
+      ],
+      "dtype": "float32",
+      "layout": {
+        "name": "auto",
+        "order": null,
+        "tile": null,
+        "metadata": {}
+      },
+      "sharding": null,
+      "names": [],
+      "metadata": {}
+    },
+    "o_w": {
+      "shape": [
+        8192,
+        5376
+      ],
+      "dtype": "float32",
+      "layout": {
+        "name": "auto",
+        "order": null,
+        "tile": null,
+        "metadata": {}
+      },
+      "sharding": null,
+      "names": [],
+      "metadata": {}
+    },
+    "gate_w": {
+      "shape": [
+        5376,
+        21504
+      ],
+      "dtype": "float32",
+      "layout": {
+        "name": "auto",
+        "order": null,
+        "tile": null,
+        "metadata": {}
+      },
+      "sharding": null,
+      "names": [],
+      "metadata": {}
+    },
+    "up_w": {
+      "shape": [
+        5376,
+        21504
+      ],
+      "dtype": "float32",
+      "layout": {
+        "name": "auto",
+        "order": null,
+        "tile": null,
+        "metadata": {}
+      },
+      "sharding": null,
+      "names": [],
+      "metadata": {}
+    },
+    "down_w": {
+      "shape": [
+        21504,
+        5376
+      ],
+      "dtype": "float32",
+      "layout": {
+        "name": "auto",
+        "order": null,
+        "tile": null,
+        "metadata": {}
+      },
+      "sharding": null,
+      "names": [],
+      "metadata": {}
+    },
+    "cos_table": {
+      "shape": [
+        8,
+        256
+      ],
+      "dtype": "float32",
+      "layout": {
+        "name": "auto",
+        "order": null,
+        "tile": null,
+        "metadata": {}
+      },
+      "sharding": null,
+      "names": [],
+      "metadata": {}
+    },
+    "sin_table": {
+      "shape": [
+        8,
+        256
+      ],
+      "dtype": "float32",
+      "layout": {
+        "name": "auto",
+        "order": null,
+        "tile": null,
+        "metadata": {}
+      },
+      "sharding": null,
+      "names": [],
+      "metadata": {}
+    },
+    "neg_sin_table": {
+      "shape": [
+        8,
+        256
+      ],
+      "dtype": "float32",
+      "layout": {
+        "name": "auto",
+        "order": null,
+        "tile": null,
+        "metadata": {}
+      },
+      "sharding": null,
+      "names": [],
+      "metadata": {}
+    },
+    "causal_mask": {
+      "shape": [
+        1,
+        1,
+        8,
+        8
+      ],
+      "dtype": "float32",
+      "layout": {
+        "name": "auto",
+        "order": null,
+        "tile": null,
+        "metadata": {}
+      },
+      "sharding": null,
+      "names": [],
+      "metadata": {}
+    }
+  }
+}
