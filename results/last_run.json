@@ -28,9 +28,9 @@
     "metadata": {}
   },
   "build_status": "succeeded",
-  "build_workdir": "runs/builds/248c694e",
+  "build_workdir": "runs/builds/eb4dc05a",
   "run_status": "succeeded",
-  "run_workdir": "runs/runs/artifact-a51e4e09",
+  "run_workdir": "runs/runs/artifact-7de3f8f1",
   "comparison": {
     "passed": true,
     "atol": 0.0001,
@@ -53,9 +53,9 @@
   "trace_event_count": 72,
   "dump_count": 4,
   "profile": {
-    "latency_ms": 453.8406140200095,
-    "throughput": 2.203416726286887,
-    "critical_path_ms": 453.8406140200095,
+    "latency_ms": 441.84864188719075,
+    "throughput": 2.2632184535610995,
+    "critical_path_ms": 441.84864188719075,
     "top_bottleneck": "down_proj",
     "utilization": {
       "compute": "high",
