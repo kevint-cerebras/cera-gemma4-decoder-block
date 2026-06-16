@@ -1,0 +1,3099 @@
+{
+  "view": "logical",
+  "nodes": [
+    {
+      "name": "hidden_states",
+      "op": "input",
+      "inputs": [],
+      "attrs": {},
+      "spec": {
+        "shape": [
+          1,
+          8,
+          5376
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "position_ids",
+      "op": "input",
+      "inputs": [],
+      "attrs": {},
+      "spec": {
+        "shape": [
+          1,
+          8
+        ],
+        "dtype": "int64",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "input_ln",
+      "op": "param",
+      "inputs": [],
+      "attrs": {},
+      "spec": {
+        "shape": [
+          5376
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "post_attn_ln",
+      "op": "param",
+      "inputs": [],
+      "attrs": {},
+      "spec": {
+        "shape": [
+          5376
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "pre_ffn_ln",
+      "op": "param",
+      "inputs": [],
+      "attrs": {},
+      "spec": {
+        "shape": [
+          5376
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "post_ffn_ln",
+      "op": "param",
+      "inputs": [],
+      "attrs": {},
+      "spec": {
+        "shape": [
+          5376
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "layer_scalar",
+      "op": "param",
+      "inputs": [],
+      "attrs": {},
+      "spec": {
+        "shape": [
+          1
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "q_norm",
+      "op": "param",
+      "inputs": [],
+      "attrs": {},
+      "spec": {
+        "shape": [
+          256
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "k_norm",
+      "op": "param",
+      "inputs": [],
+      "attrs": {},
+      "spec": {
+        "shape": [
+          256
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "q_w",
+      "op": "param",
+      "inputs": [],
+      "attrs": {},
+      "spec": {
+        "shape": [
+          5376,
+          8192
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "k_w",
+      "op": "param",
+      "inputs": [],
+      "attrs": {},
+      "spec": {
+        "shape": [
+          5376,
+          4096
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "v_w",
+      "op": "param",
+      "inputs": [],
+      "attrs": {},
+      "spec": {
+        "shape": [
+          5376,
+          4096
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "o_w",
+      "op": "param",
+      "inputs": [],
+      "attrs": {},
+      "spec": {
+        "shape": [
+          8192,
+          5376
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "gate_w",
+      "op": "param",
+      "inputs": [],
+      "attrs": {},
+      "spec": {
+        "shape": [
+          5376,
+          21504
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "up_w",
+      "op": "param",
+      "inputs": [],
+      "attrs": {},
+      "spec": {
+        "shape": [
+          5376,
+          21504
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "down_w",
+      "op": "param",
+      "inputs": [],
+      "attrs": {},
+      "spec": {
+        "shape": [
+          21504,
+          5376
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "cos_table",
+      "op": "param",
+      "inputs": [],
+      "attrs": {},
+      "spec": {
+        "shape": [
+          8,
+          256
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "sin_table",
+      "op": "param",
+      "inputs": [],
+      "attrs": {},
+      "spec": {
+        "shape": [
+          8,
+          256
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "neg_sin_table",
+      "op": "param",
+      "inputs": [],
+      "attrs": {},
+      "spec": {
+        "shape": [
+          8,
+          256
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "causal_mask",
+      "op": "param",
+      "inputs": [],
+      "attrs": {},
+      "spec": {
+        "shape": [
+          1,
+          1,
+          8,
+          8
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "cos_lookup",
+      "op": "embedding",
+      "inputs": [
+        "position_ids",
+        "cos_table"
+      ],
+      "attrs": {},
+      "spec": {
+        "shape": [
+          1,
+          8,
+          256
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "cos",
+      "op": "reshape",
+      "inputs": [
+        "cos_lookup"
+      ],
+      "attrs": {
+        "shape": [
+          1,
+          8,
+          1,
+          256
+        ]
+      },
+      "spec": {
+        "shape": [
+          1,
+          8,
+          1,
+          256
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "sin_lookup",
+      "op": "embedding",
+      "inputs": [
+        "position_ids",
+        "sin_table"
+      ],
+      "attrs": {},
+      "spec": {
+        "shape": [
+          1,
+          8,
+          256
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "sin",
+      "op": "reshape",
+      "inputs": [
+        "sin_lookup"
+      ],
+      "attrs": {
+        "shape": [
+          1,
+          8,
+          1,
+          256
+        ]
+      },
+      "spec": {
+        "shape": [
+          1,
+          8,
+          1,
+          256
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "neg_sin_lookup",
+      "op": "embedding",
+      "inputs": [
+        "position_ids",
+        "neg_sin_table"
+      ],
+      "attrs": {},
+      "spec": {
+        "shape": [
+          1,
+          8,
+          256
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "neg_sin",
+      "op": "reshape",
+      "inputs": [
+        "neg_sin_lookup"
+      ],
+      "attrs": {
+        "shape": [
+          1,
+          8,
+          1,
+          256
+        ]
+      },
+      "spec": {
+        "shape": [
+          1,
+          8,
+          1,
+          256
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "input_layernorm.norm",
+      "op": "rms_norm",
+      "inputs": [
+        "hidden_states"
+      ],
+      "attrs": {
+        "eps": 1e-06
+      },
+      "spec": {
+        "shape": [
+          1,
+          8,
+          5376
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "input_layernorm.scale",
+      "op": "mul",
+      "inputs": [
+        "input_layernorm.norm",
+        "input_ln"
+      ],
+      "attrs": {},
+      "spec": {
+        "shape": [
+          1,
+          8,
+          5376
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "q_proj",
+      "op": "matmul",
+      "inputs": [
+        "input_layernorm.scale",
+        "q_w"
+      ],
+      "attrs": {},
+      "spec": {
+        "shape": [
+          1,
+          8,
+          8192
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "k_proj",
+      "op": "matmul",
+      "inputs": [
+        "input_layernorm.scale",
+        "k_w"
+      ],
+      "attrs": {},
+      "spec": {
+        "shape": [
+          1,
+          8,
+          4096
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "v_proj",
+      "op": "matmul",
+      "inputs": [
+        "input_layernorm.scale",
+        "v_w"
+      ],
+      "attrs": {},
+      "spec": {
+        "shape": [
+          1,
+          8,
+          4096
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "q.reshape",
+      "op": "reshape",
+      "inputs": [
+        "q_proj"
+      ],
+      "attrs": {
+        "shape": [
+          1,
+          8,
+          32,
+          256
+        ]
+      },
+      "spec": {
+        "shape": [
+          1,
+          8,
+          32,
+          256
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "k.reshape",
+      "op": "reshape",
+      "inputs": [
+        "k_proj"
+      ],
+      "attrs": {
+        "shape": [
+          1,
+          8,
+          16,
+          256
+        ]
+      },
+      "spec": {
+        "shape": [
+          1,
+          8,
+          16,
+          256
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "v.reshape",
+      "op": "reshape",
+      "inputs": [
+        "v_proj"
+      ],
+      "attrs": {
+        "shape": [
+          1,
+          8,
+          16,
+          256
+        ]
+      },
+      "spec": {
+        "shape": [
+          1,
+          8,
+          16,
+          256
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "q_norm.norm",
+      "op": "rms_norm",
+      "inputs": [
+        "q.reshape"
+      ],
+      "attrs": {
+        "eps": 1e-06
+      },
+      "spec": {
+        "shape": [
+          1,
+          8,
+          32,
+          256
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "q_norm.scale",
+      "op": "mul",
+      "inputs": [
+        "q_norm.norm",
+        "q_norm"
+      ],
+      "attrs": {},
+      "spec": {
+        "shape": [
+          1,
+          8,
+          32,
+          256
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "k_norm.norm",
+      "op": "rms_norm",
+      "inputs": [
+        "k.reshape"
+      ],
+      "attrs": {
+        "eps": 1e-06
+      },
+      "spec": {
+        "shape": [
+          1,
+          8,
+          16,
+          256
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "k_norm.scale",
+      "op": "mul",
+      "inputs": [
+        "k_norm.norm",
+        "k_norm"
+      ],
+      "attrs": {},
+      "spec": {
+        "shape": [
+          1,
+          8,
+          16,
+          256
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "v_norm",
+      "op": "rms_norm",
+      "inputs": [
+        "v.reshape"
+      ],
+      "attrs": {
+        "eps": 1e-06
+      },
+      "spec": {
+        "shape": [
+          1,
+          8,
+          16,
+          256
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "q.first",
+      "op": "slice",
+      "inputs": [
+        "q_norm.scale"
+      ],
+      "attrs": {
+        "slices": [
+          [
+            0,
+            null,
+            1
+          ],
+          [
+            0,
+            null,
+            1
+          ],
+          [
+            0,
+            null,
+            1
+          ],
+          [
+            0,
+            128,
+            1
+          ]
+        ]
+      },
+      "spec": {
+        "shape": [
+          1,
+          8,
+          32,
+          128
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "q.second",
+      "op": "slice",
+      "inputs": [
+        "q_norm.scale"
+      ],
+      "attrs": {
+        "slices": [
+          [
+            0,
+            null,
+            1
+          ],
+          [
+            0,
+            null,
+            1
+          ],
+          [
+            0,
+            null,
+            1
+          ],
+          [
+            128,
+            256,
+            1
+          ]
+        ]
+      },
+      "spec": {
+        "shape": [
+          1,
+          8,
+          32,
+          128
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "k.first",
+      "op": "slice",
+      "inputs": [
+        "k_norm.scale"
+      ],
+      "attrs": {
+        "slices": [
+          [
+            0,
+            null,
+            1
+          ],
+          [
+            0,
+            null,
+            1
+          ],
+          [
+            0,
+            null,
+            1
+          ],
+          [
+            0,
+            128,
+            1
+          ]
+        ]
+      },
+      "spec": {
+        "shape": [
+          1,
+          8,
+          16,
+          128
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "k.second",
+      "op": "slice",
+      "inputs": [
+        "k_norm.scale"
+      ],
+      "attrs": {
+        "slices": [
+          [
+            0,
+            null,
+            1
+          ],
+          [
+            0,
+            null,
+            1
+          ],
+          [
+            0,
+            null,
+            1
+          ],
+          [
+            128,
+            256,
+            1
+          ]
+        ]
+      },
+      "spec": {
+        "shape": [
+          1,
+          8,
+          16,
+          128
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "cos.first",
+      "op": "slice",
+      "inputs": [
+        "cos"
+      ],
+      "attrs": {
+        "slices": [
+          [
+            0,
+            null,
+            1
+          ],
+          [
+            0,
+            null,
+            1
+          ],
+          [
+            0,
+            null,
+            1
+          ],
+          [
+            0,
+            128,
+            1
+          ]
+        ]
+      },
+      "spec": {
+        "shape": [
+          1,
+          8,
+          1,
+          128
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "cos.second",
+      "op": "slice",
+      "inputs": [
+        "cos"
+      ],
+      "attrs": {
+        "slices": [
+          [
+            0,
+            null,
+            1
+          ],
+          [
+            0,
+            null,
+            1
+          ],
+          [
+            0,
+            null,
+            1
+          ],
+          [
+            128,
+            256,
+            1
+          ]
+        ]
+      },
+      "spec": {
+        "shape": [
+          1,
+          8,
+          1,
+          128
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "sin.second",
+      "op": "slice",
+      "inputs": [
+        "sin"
+      ],
+      "attrs": {
+        "slices": [
+          [
+            0,
+            null,
+            1
+          ],
+          [
+            0,
+            null,
+            1
+          ],
+          [
+            0,
+            null,
+            1
+          ],
+          [
+            128,
+            256,
+            1
+          ]
+        ]
+      },
+      "spec": {
+        "shape": [
+          1,
+          8,
+          1,
+          128
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "neg_sin.first",
+      "op": "slice",
+      "inputs": [
+        "neg_sin"
+      ],
+      "attrs": {
+        "slices": [
+          [
+            0,
+            null,
+            1
+          ],
+          [
+            0,
+            null,
+            1
+          ],
+          [
+            0,
+            null,
+            1
+          ],
+          [
+            0,
+            128,
+            1
+          ]
+        ]
+      },
+      "spec": {
+        "shape": [
+          1,
+          8,
+          1,
+          128
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "q.left.a",
+      "op": "mul",
+      "inputs": [
+        "q.first",
+        "cos.first"
+      ],
+      "attrs": {},
+      "spec": {
+        "shape": [
+          1,
+          8,
+          32,
+          128
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "q.left.b",
+      "op": "mul",
+      "inputs": [
+        "q.second",
+        "neg_sin.first"
+      ],
+      "attrs": {},
+      "spec": {
+        "shape": [
+          1,
+          8,
+          32,
+          128
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "q.left",
+      "op": "add",
+      "inputs": [
+        "q.left.a",
+        "q.left.b"
+      ],
+      "attrs": {},
+      "spec": {
+        "shape": [
+          1,
+          8,
+          32,
+          128
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "q.right.a",
+      "op": "mul",
+      "inputs": [
+        "q.second",
+        "cos.second"
+      ],
+      "attrs": {},
+      "spec": {
+        "shape": [
+          1,
+          8,
+          32,
+          128
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "q.right.b",
+      "op": "mul",
+      "inputs": [
+        "q.first",
+        "sin.second"
+      ],
+      "attrs": {},
+      "spec": {
+        "shape": [
+          1,
+          8,
+          32,
+          128
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "q.right",
+      "op": "add",
+      "inputs": [
+        "q.right.a",
+        "q.right.b"
+      ],
+      "attrs": {},
+      "spec": {
+        "shape": [
+          1,
+          8,
+          32,
+          128
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "k.left.a",
+      "op": "mul",
+      "inputs": [
+        "k.first",
+        "cos.first"
+      ],
+      "attrs": {},
+      "spec": {
+        "shape": [
+          1,
+          8,
+          16,
+          128
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "k.left.b",
+      "op": "mul",
+      "inputs": [
+        "k.second",
+        "neg_sin.first"
+      ],
+      "attrs": {},
+      "spec": {
+        "shape": [
+          1,
+          8,
+          16,
+          128
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "k.left",
+      "op": "add",
+      "inputs": [
+        "k.left.a",
+        "k.left.b"
+      ],
+      "attrs": {},
+      "spec": {
+        "shape": [
+          1,
+          8,
+          16,
+          128
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "k.right.a",
+      "op": "mul",
+      "inputs": [
+        "k.second",
+        "cos.second"
+      ],
+      "attrs": {},
+      "spec": {
+        "shape": [
+          1,
+          8,
+          16,
+          128
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "k.right.b",
+      "op": "mul",
+      "inputs": [
+        "k.first",
+        "sin.second"
+      ],
+      "attrs": {},
+      "spec": {
+        "shape": [
+          1,
+          8,
+          16,
+          128
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "k.right",
+      "op": "add",
+      "inputs": [
+        "k.right.a",
+        "k.right.b"
+      ],
+      "attrs": {},
+      "spec": {
+        "shape": [
+          1,
+          8,
+          16,
+          128
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "q_rope",
+      "op": "concat",
+      "inputs": [
+        "q.left",
+        "q.right"
+      ],
+      "attrs": {
+        "axis": 3
+      },
+      "spec": {
+        "shape": [
+          1,
+          8,
+          32,
+          256
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "k_rope",
+      "op": "concat",
+      "inputs": [
+        "k.left",
+        "k.right"
+      ],
+      "attrs": {
+        "axis": 3
+      },
+      "spec": {
+        "shape": [
+          1,
+          8,
+          16,
+          256
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "k.repeat.reshape",
+      "op": "reshape",
+      "inputs": [
+        "k_rope"
+      ],
+      "attrs": {
+        "shape": [
+          1,
+          8,
+          16,
+          1,
+          256
+        ]
+      },
+      "spec": {
+        "shape": [
+          1,
+          8,
+          16,
+          1,
+          256
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "k.repeat.concat",
+      "op": "concat",
+      "inputs": [
+        "k.repeat.reshape",
+        "k.repeat.reshape"
+      ],
+      "attrs": {
+        "axis": 3
+      },
+      "spec": {
+        "shape": [
+          1,
+          8,
+          16,
+          2,
+          256
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "k.repeat.out",
+      "op": "reshape",
+      "inputs": [
+        "k.repeat.concat"
+      ],
+      "attrs": {
+        "shape": [
+          1,
+          8,
+          32,
+          256
+        ]
+      },
+      "spec": {
+        "shape": [
+          1,
+          8,
+          32,
+          256
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "v.repeat.reshape",
+      "op": "reshape",
+      "inputs": [
+        "v_norm"
+      ],
+      "attrs": {
+        "shape": [
+          1,
+          8,
+          16,
+          1,
+          256
+        ]
+      },
+      "spec": {
+        "shape": [
+          1,
+          8,
+          16,
+          1,
+          256
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "v.repeat.concat",
+      "op": "concat",
+      "inputs": [
+        "v.repeat.reshape",
+        "v.repeat.reshape"
+      ],
+      "attrs": {
+        "axis": 3
+      },
+      "spec": {
+        "shape": [
+          1,
+          8,
+          16,
+          2,
+          256
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "v.repeat.out",
+      "op": "reshape",
+      "inputs": [
+        "v.repeat.concat"
+      ],
+      "attrs": {
+        "shape": [
+          1,
+          8,
+          32,
+          256
+        ]
+      },
+      "spec": {
+        "shape": [
+          1,
+          8,
+          32,
+          256
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "q.transpose",
+      "op": "transpose",
+      "inputs": [
+        "q_rope"
+      ],
+      "attrs": {
+        "axes": [
+          0,
+          2,
+          1,
+          3
+        ]
+      },
+      "spec": {
+        "shape": [
+          1,
+          32,
+          8,
+          256
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "k.transpose",
+      "op": "transpose",
+      "inputs": [
+        "k.repeat.out"
+      ],
+      "attrs": {
+        "axes": [
+          0,
+          2,
+          1,
+          3
+        ]
+      },
+      "spec": {
+        "shape": [
+          1,
+          32,
+          8,
+          256
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "v.transpose",
+      "op": "transpose",
+      "inputs": [
+        "v.repeat.out"
+      ],
+      "attrs": {
+        "axes": [
+          0,
+          2,
+          1,
+          3
+        ]
+      },
+      "spec": {
+        "shape": [
+          1,
+          32,
+          8,
+          256
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "k.transpose_t",
+      "op": "transpose",
+      "inputs": [
+        "k.transpose"
+      ],
+      "attrs": {
+        "axes": [
+          0,
+          1,
+          3,
+          2
+        ]
+      },
+      "spec": {
+        "shape": [
+          1,
+          32,
+          256,
+          8
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "attn.scores",
+      "op": "matmul",
+      "inputs": [
+        "q.transpose",
+        "k.transpose_t"
+      ],
+      "attrs": {},
+      "spec": {
+        "shape": [
+          1,
+          32,
+          8,
+          8
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "attn.masked",
+      "op": "add",
+      "inputs": [
+        "attn.scores",
+        "causal_mask"
+      ],
+      "attrs": {},
+      "spec": {
+        "shape": [
+          1,
+          32,
+          8,
+          8
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "attn.probs",
+      "op": "softmax",
+      "inputs": [
+        "attn.masked"
+      ],
+      "attrs": {
+        "axis": -1
+      },
+      "spec": {
+        "shape": [
+          1,
+          32,
+          8,
+          8
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "attn.context",
+      "op": "matmul",
+      "inputs": [
+        "attn.probs",
+        "v.transpose"
+      ],
+      "attrs": {},
+      "spec": {
+        "shape": [
+          1,
+          32,
+          8,
+          256
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "attn.context_t",
+      "op": "transpose",
+      "inputs": [
+        "attn.context"
+      ],
+      "attrs": {
+        "axes": [
+          0,
+          2,
+          1,
+          3
+        ]
+      },
+      "spec": {
+        "shape": [
+          1,
+          8,
+          32,
+          256
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "attn.context_merge",
+      "op": "reshape",
+      "inputs": [
+        "attn.context_t"
+      ],
+      "attrs": {
+        "shape": [
+          1,
+          8,
+          8192
+        ]
+      },
+      "spec": {
+        "shape": [
+          1,
+          8,
+          8192
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "o_proj",
+      "op": "matmul",
+      "inputs": [
+        "attn.context_merge",
+        "o_w"
+      ],
+      "attrs": {},
+      "spec": {
+        "shape": [
+          1,
+          8,
+          5376
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "post_attn_ln.norm",
+      "op": "rms_norm",
+      "inputs": [
+        "o_proj"
+      ],
+      "attrs": {
+        "eps": 1e-06
+      },
+      "spec": {
+        "shape": [
+          1,
+          8,
+          5376
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "post_attn_ln.scale",
+      "op": "mul",
+      "inputs": [
+        "post_attn_ln.norm",
+        "post_attn_ln"
+      ],
+      "attrs": {},
+      "spec": {
+        "shape": [
+          1,
+          8,
+          5376
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "attn_residual",
+      "op": "add",
+      "inputs": [
+        "hidden_states",
+        "post_attn_ln.scale"
+      ],
+      "attrs": {},
+      "spec": {
+        "shape": [
+          1,
+          8,
+          5376
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "pre_ffn_ln.norm",
+      "op": "rms_norm",
+      "inputs": [
+        "attn_residual"
+      ],
+      "attrs": {
+        "eps": 1e-06
+      },
+      "spec": {
+        "shape": [
+          1,
+          8,
+          5376
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "pre_ffn_ln.scale",
+      "op": "mul",
+      "inputs": [
+        "pre_ffn_ln.norm",
+        "pre_ffn_ln"
+      ],
+      "attrs": {},
+      "spec": {
+        "shape": [
+          1,
+          8,
+          5376
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "gate_proj",
+      "op": "matmul",
+      "inputs": [
+        "pre_ffn_ln.scale",
+        "gate_w"
+      ],
+      "attrs": {},
+      "spec": {
+        "shape": [
+          1,
+          8,
+          21504
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "gate_act",
+      "op": "gelu",
+      "inputs": [
+        "gate_proj"
+      ],
+      "attrs": {},
+      "spec": {
+        "shape": [
+          1,
+          8,
+          21504
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "up_proj",
+      "op": "matmul",
+      "inputs": [
+        "pre_ffn_ln.scale",
+        "up_w"
+      ],
+      "attrs": {},
+      "spec": {
+        "shape": [
+          1,
+          8,
+          21504
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "mlp.mul",
+      "op": "mul",
+      "inputs": [
+        "gate_act",
+        "up_proj"
+      ],
+      "attrs": {},
+      "spec": {
+        "shape": [
+          1,
+          8,
+          21504
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "down_proj",
+      "op": "matmul",
+      "inputs": [
+        "mlp.mul",
+        "down_w"
+      ],
+      "attrs": {},
+      "spec": {
+        "shape": [
+          1,
+          8,
+          5376
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "post_ffn_ln.norm",
+      "op": "rms_norm",
+      "inputs": [
+        "down_proj"
+      ],
+      "attrs": {
+        "eps": 1e-06
+      },
+      "spec": {
+        "shape": [
+          1,
+          8,
+          5376
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "post_ffn_ln.scale",
+      "op": "mul",
+      "inputs": [
+        "post_ffn_ln.norm",
+        "post_ffn_ln"
+      ],
+      "attrs": {},
+      "spec": {
+        "shape": [
+          1,
+          8,
+          5376
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "decoder_residual",
+      "op": "add",
+      "inputs": [
+        "attn_residual",
+        "post_ffn_ln.scale"
+      ],
+      "attrs": {},
+      "spec": {
+        "shape": [
+          1,
+          8,
+          5376
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    },
+    {
+      "name": "layer_scalar.mul",
+      "op": "mul",
+      "inputs": [
+        "decoder_residual",
+        "layer_scalar"
+      ],
+      "attrs": {},
+      "spec": {
+        "shape": [
+          1,
+          8,
+          5376
+        ],
+        "dtype": "float32",
+        "layout": {
+          "name": "auto",
+          "order": null,
+          "tile": null,
+          "metadata": {}
+        },
+        "sharding": null,
+        "names": [],
+        "metadata": {}
+      }
+    }
+  ],
+  "edges": [
+    {
+      "src": "position_ids",
+      "dst": "cos_lookup"
+    },
+    {
+      "src": "cos_table",
+      "dst": "cos_lookup"
+    },
+    {
+      "src": "cos_lookup",
+      "dst": "cos"
+    },
+    {
+      "src": "position_ids",
+      "dst": "sin_lookup"
+    },
+    {
+      "src": "sin_table",
+      "dst": "sin_lookup"
+    },
+    {
+      "src": "sin_lookup",
+      "dst": "sin"
+    },
+    {
+      "src": "position_ids",
+      "dst": "neg_sin_lookup"
+    },
+    {
+      "src": "neg_sin_table",
+      "dst": "neg_sin_lookup"
+    },
+    {
+      "src": "neg_sin_lookup",
+      "dst": "neg_sin"
+    },
+    {
+      "src": "hidden_states",
+      "dst": "input_layernorm.norm"
+    },
+    {
+      "src": "input_layernorm.norm",
+      "dst": "input_layernorm.scale"
+    },
+    {
+      "src": "input_ln",
+      "dst": "input_layernorm.scale"
+    },
+    {
+      "src": "input_layernorm.scale",
+      "dst": "q_proj"
+    },
+    {
+      "src": "q_w",
+      "dst": "q_proj"
+    },
+    {
+      "src": "input_layernorm.scale",
+      "dst": "k_proj"
+    },
+    {
+      "src": "k_w",
+      "dst": "k_proj"
+    },
+    {
+      "src": "input_layernorm.scale",
+      "dst": "v_proj"
+    },
+    {
+      "src": "v_w",
+      "dst": "v_proj"
+    },
+    {
+      "src": "q_proj",
+      "dst": "q.reshape"
+    },
+    {
+      "src": "k_proj",
+      "dst": "k.reshape"
+    },
+    {
+      "src": "v_proj",
+      "dst": "v.reshape"
+    },
+    {
+      "src": "q.reshape",
+      "dst": "q_norm.norm"
+    },
+    {
+      "src": "q_norm.norm",
+      "dst": "q_norm.scale"
+    },
+    {
+      "src": "q_norm",
+      "dst": "q_norm.scale"
+    },
+    {
+      "src": "k.reshape",
+      "dst": "k_norm.norm"
+    },
+    {
+      "src": "k_norm.norm",
+      "dst": "k_norm.scale"
+    },
+    {
+      "src": "k_norm",
+      "dst": "k_norm.scale"
+    },
+    {
+      "src": "v.reshape",
+      "dst": "v_norm"
+    },
+    {
+      "src": "q_norm.scale",
+      "dst": "q.first"
+    },
+    {
+      "src": "q_norm.scale",
+      "dst": "q.second"
+    },
+    {
+      "src": "k_norm.scale",
+      "dst": "k.first"
+    },
+    {
+      "src": "k_norm.scale",
+      "dst": "k.second"
+    },
+    {
+      "src": "cos",
+      "dst": "cos.first"
+    },
+    {
+      "src": "cos",
+      "dst": "cos.second"
+    },
+    {
+      "src": "sin",
+      "dst": "sin.second"
+    },
+    {
+      "src": "neg_sin",
+      "dst": "neg_sin.first"
+    },
+    {
+      "src": "q.first",
+      "dst": "q.left.a"
+    },
+    {
+      "src": "cos.first",
+      "dst": "q.left.a"
+    },
+    {
+      "src": "q.second",
+      "dst": "q.left.b"
+    },
+    {
+      "src": "neg_sin.first",
+      "dst": "q.left.b"
+    },
+    {
+      "src": "q.left.a",
+      "dst": "q.left"
+    },
+    {
+      "src": "q.left.b",
+      "dst": "q.left"
+    },
+    {
+      "src": "q.second",
+      "dst": "q.right.a"
+    },
+    {
+      "src": "cos.second",
+      "dst": "q.right.a"
+    },
+    {
+      "src": "q.first",
+      "dst": "q.right.b"
+    },
+    {
+      "src": "sin.second",
+      "dst": "q.right.b"
+    },
+    {
+      "src": "q.right.a",
+      "dst": "q.right"
+    },
+    {
+      "src": "q.right.b",
+      "dst": "q.right"
+    },
+    {
+      "src": "k.first",
+      "dst": "k.left.a"
+    },
+    {
+      "src": "cos.first",
+      "dst": "k.left.a"
+    },
+    {
+      "src": "k.second",
+      "dst": "k.left.b"
+    },
+    {
+      "src": "neg_sin.first",
+      "dst": "k.left.b"
+    },
+    {
+      "src": "k.left.a",
+      "dst": "k.left"
+    },
+    {
+      "src": "k.left.b",
+      "dst": "k.left"
+    },
+    {
+      "src": "k.second",
+      "dst": "k.right.a"
+    },
+    {
+      "src": "cos.second",
+      "dst": "k.right.a"
+    },
+    {
+      "src": "k.first",
+      "dst": "k.right.b"
+    },
+    {
+      "src": "sin.second",
+      "dst": "k.right.b"
+    },
+    {
+      "src": "k.right.a",
+      "dst": "k.right"
+    },
+    {
+      "src": "k.right.b",
+      "dst": "k.right"
+    },
+    {
+      "src": "q.left",
+      "dst": "q_rope"
+    },
+    {
+      "src": "q.right",
+      "dst": "q_rope"
+    },
+    {
+      "src": "k.left",
+      "dst": "k_rope"
+    },
+    {
+      "src": "k.right",
+      "dst": "k_rope"
+    },
+    {
+      "src": "k_rope",
+      "dst": "k.repeat.reshape"
+    },
+    {
+      "src": "k.repeat.reshape",
+      "dst": "k.repeat.concat"
+    },
+    {
+      "src": "k.repeat.reshape",
+      "dst": "k.repeat.concat"
+    },
+    {
+      "src": "k.repeat.concat",
+      "dst": "k.repeat.out"
+    },
+    {
+      "src": "v_norm",
+      "dst": "v.repeat.reshape"
+    },
+    {
+      "src": "v.repeat.reshape",
+      "dst": "v.repeat.concat"
+    },
+    {
+      "src": "v.repeat.reshape",
+      "dst": "v.repeat.concat"
+    },
+    {
+      "src": "v.repeat.concat",
+      "dst": "v.repeat.out"
+    },
+    {
+      "src": "q_rope",
+      "dst": "q.transpose"
+    },
+    {
+      "src": "k.repeat.out",
+      "dst": "k.transpose"
+    },
+    {
+      "src": "v.repeat.out",
+      "dst": "v.transpose"
+    },
+    {
+      "src": "k.transpose",
+      "dst": "k.transpose_t"
+    },
+    {
+      "src": "q.transpose",
+      "dst": "attn.scores"
+    },
+    {
+      "src": "k.transpose_t",
+      "dst": "attn.scores"
+    },
+    {
+      "src": "attn.scores",
+      "dst": "attn.masked"
+    },
+    {
+      "src": "causal_mask",
+      "dst": "attn.masked"
+    },
+    {
+      "src": "attn.masked",
+      "dst": "attn.probs"
+    },
+    {
+      "src": "attn.probs",
+      "dst": "attn.context"
+    },
+    {
+      "src": "v.transpose",
+      "dst": "attn.context"
+    },
+    {
+      "src": "attn.context",
+      "dst": "attn.context_t"
+    },
+    {
+      "src": "attn.context_t",
+      "dst": "attn.context_merge"
+    },
+    {
+      "src": "attn.context_merge",
+      "dst": "o_proj"
+    },
+    {
+      "src": "o_w",
+      "dst": "o_proj"
+    },
+    {
+      "src": "o_proj",
+      "dst": "post_attn_ln.norm"
+    },
+    {
+      "src": "post_attn_ln.norm",
+      "dst": "post_attn_ln.scale"
+    },
+    {
+      "src": "post_attn_ln",
+      "dst": "post_attn_ln.scale"
+    },
+    {
+      "src": "hidden_states",
+      "dst": "attn_residual"
+    },
+    {
+      "src": "post_attn_ln.scale",
+      "dst": "attn_residual"
+    },
+    {
+      "src": "attn_residual",
+      "dst": "pre_ffn_ln.norm"
+    },
+    {
+      "src": "pre_ffn_ln.norm",
+      "dst": "pre_ffn_ln.scale"
+    },
+    {
+      "src": "pre_ffn_ln",
+      "dst": "pre_ffn_ln.scale"
+    },
+    {
+      "src": "pre_ffn_ln.scale",
+      "dst": "gate_proj"
+    },
+    {
+      "src": "gate_w",
+      "dst": "gate_proj"
+    },
+    {
+      "src": "gate_proj",
+      "dst": "gate_act"
+    },
+    {
+      "src": "pre_ffn_ln.scale",
+      "dst": "up_proj"
+    },
+    {
+      "src": "up_w",
+      "dst": "up_proj"
+    },
+    {
+      "src": "gate_act",
+      "dst": "mlp.mul"
+    },
+    {
+      "src": "up_proj",
+      "dst": "mlp.mul"
+    },
+    {
+      "src": "mlp.mul",
+      "dst": "down_proj"
+    },
+    {
+      "src": "down_w",
+      "dst": "down_proj"
+    },
+    {
+      "src": "down_proj",
+      "dst": "post_ffn_ln.norm"
+    },
+    {
+      "src": "post_ffn_ln.norm",
+      "dst": "post_ffn_ln.scale"
+    },
+    {
+      "src": "post_ffn_ln",
+      "dst": "post_ffn_ln.scale"
+    },
+    {
+      "src": "attn_residual",
+      "dst": "decoder_residual"
+    },
+    {
+      "src": "post_ffn_ln.scale",
+      "dst": "decoder_residual"
+    },
+    {
+      "src": "decoder_residual",
+      "dst": "layer_scalar.mul"
+    },
+    {
+      "src": "layer_scalar",
+      "dst": "layer_scalar.mul"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "layer_index": 0,
+  "layer_type": "sliding_attention",
+  "hf_source_path": "/cb/home/kevint/.venvs/gemma4-chat311/lib/python3.11/site-packages/transformers/models/gemma4/modeling_gemma4.py",
+  "health": {
+    "ok": true,
+    "message": "Local backend is available.",
+    "target": "local",
+    "metadata": {}
+  },
+  "capabilities": {
+    "compile": true,
+    "run": true,
+    "debug": true,
+    "profile": true,
+    "trace": true,
+    "tensor_dumps": true,
+    "breakpoints": true,
+    "multi_region": false,
+    "decoder_state": true,
+    "custom_kernel": true
+  },
+  "target_info": {
+    "name": "local",
+    "runtime": "sectile-local",
+    "mode": "numpy",
+    "available": true,
+    "metadata": {}
+  },
+  "build_status": "succeeded",
+  "build_workdir": "runs/builds/eb4dc05a",
+  "run_status": "succeeded",
+  "run_workdir": "runs/runs/artifact-7de3f8f1",
+  "comparison": {
+    "passed": true,
+    "atol": 0.0001,
+    "rtol": 0.0001,
+    "max_abs_error": 0.0,
+    "max_rel_error": 0.0,
+    "mean_abs_error": 0.0,
+    "mismatch_count": 0,
+    "shape": [
+      1,
+      8,
+      5376
+    ],
+    "dtype_actual": "float32",
+    "dtype_expected": "float32",
+    "likely_failure_location": null
+  },
+  "max_abs_error": 0.0,
+  "attn_probs_max_abs_error": 0.0,
+  "trace_event_count": 72,
+  "dump_count": 4,
+  "profile": {
+    "latency_ms": 441.84864188719075,
+    "throughput": 2.2632184535610995,
+    "critical_path_ms": 441.84864188719075,
+    "top_bottleneck": "down_proj",
+    "utilization": {
+      "compute": "high",
+      "memory": "high",
+      "communication": "low",
+      "metadata": {}
+    }
+  }
+}
